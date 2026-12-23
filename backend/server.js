@@ -16,8 +16,7 @@ app.use('/api/admin', require('./routes/admin'));
 const PORT = process.env.PORT || 5000;
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB connected');
-    app.listen(PORT, () => console.log(`Server: http://localhost:${PORT}`));
-  })
+  .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err.message));
+
+app.listen(PORT, () => console.log(`Server: http://localhost:${PORT}`));
